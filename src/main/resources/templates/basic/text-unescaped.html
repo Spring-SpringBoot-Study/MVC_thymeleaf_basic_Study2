@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<h1>text vs utext</h1>
+<ul>
+    <!--<b>와 같은 태그를 특수문자로 치환(escaped)-->
+    <li>th:text = <span th:text="${data}"></span></li>
+    <!--<b>와 같은 태그를 치환하지 않고 그대로 사용(unescaped)-->
+    <li>th:utext = <span th:utext="${data}"></span></li>
+</ul>
+<h1><span th:inline="none">[[...]] vs [(...)]</span></h1>
+<ul>
+    <!--<b>와 같은 태그를 특수문자로 치환(escaped)-->
+    <li><span th:inline="none">[[...]] = </span>[[${data}]]</li>
+    <!--<b>와 같은 태그를 치환하지 않고 그대로 사용(unescaped)-->
+    <li><span th:inline="none">[(...)] = </span>[(${data})]</li>
+</ul>
+</body>
+</html>
