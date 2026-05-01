@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>URL 링크</h1>
+<ul>
+    <li><a th:href="@{/hello}">basic url</a></li>
+    <!--/hello?param1=data1&param2=data2 로 이동(()안에 param1, param2를 넘기지만 {}로 지정된 자리가 하나도 없기 때문에 모두 query param으로 가는 것)-->
+    <li><a th:href="@{/hello(param1=${param1}, param2=${param2})}">hello query param</a></li>
+    <!--/hello/data1/data2 로 이동(()안에 param1, param2를 넘기지만 둘다 {} 자리가 지정되었기 때문에 모두 path param으로 가는 것)-->
+    <li><a th:href="@{/hello/{param1}/{param2}(param1=${param1}, param2=${param2})}">path variable</a></li>
+    <!--/hello/data1?param2=data2 로 이동(()안에 param1, param2를 넘기지만 param1만 {} 자리가 지정되었기 때문에 param1은 path, param2는 query param으로 가는 것)-->
+    <li><a th:href="@{/hello/{param1}(param1=${param1}, param2=${param2})}">path variable + query parameter</a></li>
+</ul>
+</body>
+</html>
